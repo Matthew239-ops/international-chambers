@@ -1,0 +1,192 @@
+index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>International Chambers | Elite Global Law Firm</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg:#0a0f1a;
+    --gold:#d4af37;
+    --text:#eaeaea;
+    --muted:#9aa3b2;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:Inter, sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;}
+
+/* NAVBAR */
+nav{
+position:fixed;width:100%;display:flex;justify-content:space-between;align-items:center;
+padding:25px 8%;transition:0.4s;z-index:1000;}
+nav.scrolled{background:rgba(10,15,26,0.95);padding:15px 8%;}
+nav h1{font-family:Playfair Display;letter-spacing:2px;}
+nav ul{display:flex;gap:30px;list-style:none;}
+nav li{cursor:pointer;opacity:.7;transition:.3s;}
+nav li:hover{opacity:1;color:var(--gold);} 
+
+/* CURSOR EFFECT */
+.cursor{
+position:fixed;width:300px;height:300px;border-radius:50%;
+background:radial-gradient(circle, rgba(212,175,55,0.15), transparent 70%);
+pointer-events:none;transform:translate(-50%,-50%);
+}
+
+/* HERO VIDEO */
+.hero{
+height:100vh;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;}
+.hero video{
+position:absolute;width:100%;height:100%;object-fit:cover;z-index:-1;
+}
+.hero::after{
+content:"";position:absolute;width:100%;height:100%;background:rgba(10,15,26,0.7);
+}
+.hero-content{position:relative;z-index:2;max-width:800px;}
+.hero h2{font-family:Playfair Display;font-size:64px;margin-bottom:20px;}
+.hero p{color:var(--muted);margin-bottom:30px;}
+
+.btn{
+padding:14px 32px;border:1px solid var(--gold);background:none;color:var(--gold);
+cursor:pointer;transition:.3s;}
+.btn:hover{background:var(--gold);color:#000;}
+
+.section{padding:120px 10%;}
+.section-title{font-family:Playfair Display;font-size:42px;margin-bottom:60px;}
+
+.grid{display:grid;gap:40px;}
+
+/* TEXT REVEAL */
+.reveal span{opacity:0;display:inline-block;transform:translateY(20px);animation:reveal 0.6s forwards;}
+@keyframes reveal{to{opacity:1;transform:translateY(0);}}
+
+/* SERVICES */
+.services{grid-template-columns:repeat(3,1fr);} 
+.card{padding:40px;border:1px solid rgba(255,255,255,0.05);transition:.4s;}
+.card:hover{transform:translateY(-10px);border-color:var(--gold);} 
+
+/* CASES */
+.cases{grid-template-columns:repeat(2,1fr);} 
+.case{padding:30px;border-left:2px solid var(--gold);} 
+
+/* INSIGHTS */
+.insights{grid-template-columns:repeat(3,1fr);} 
+.insight{padding:25px;border:1px solid rgba(255,255,255,0.05);} 
+
+/* MAP */
+.map{height:400px;background:linear-gradient(to right,#111,#222);display:flex;align-items:center;justify-content:center;color:var(--muted);} 
+
+/* CONTACT */
+form{display:grid;gap:15px;max-width:500px;} 
+input,textarea{background:none;border:1px solid rgba(255,255,255,0.2);padding:12px;color:white;} 
+
+footer{text-align:center;padding:50px;color:var(--muted);} 
+
+@media(max-width:900px){
+.services,.cases,.insights{grid-template-columns:1fr;}
+.hero h2{font-size:38px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<nav id="navbar">
+<h1>INTERNATIONAL CHAMBERS</h1>
+<ul>
+<li>Firm</li>
+<li>Expertise</li>
+<li>Cases</li>
+<li>Insights</li>
+<li>Contact</li>
+</ul>
+</nav>
+
+<section class="hero">
+<video autoplay muted loop>
+<source src="https://www.w3schools.com/howto/rain.mp4" type="video/mp4">
+</video>
+<div class="hero-content">
+<h2 class="reveal" id="title"></h2>
+<p>Elite legal strategy for high-stakes global matters.</p>
+<button class="btn">Request Confidential Consultation</button>
+</div>
+</section>
+
+<section class="section">
+<h3 class="section-title">Expertise</h3>
+<div class="grid services">
+<div class="card"><h4>Corporate Structuring</h4><p>Advanced multinational frameworks.</p></div>
+<div class="card"><h4>Arbitration</h4><p>Global dispute resolution excellence.</p></div>
+<div class="card"><h4>Litigation</h4><p>High-stakes courtroom dominance.</p></div>
+</div>
+</section>
+
+<section class="section">
+<h3 class="section-title">Notable Cases</h3>
+<div class="grid cases">
+<div class="case"><h4>$500M Cross-Border Dispute</h4><p>Successfully resolved multi-jurisdiction conflict.</p></div>
+<div class="case"><h4>Fortune 500 Advisory</h4><p>Led restructuring of international entity.</p></div>
+</div>
+</section>
+
+<section class="section">
+<h3 class="section-title">Insights</h3>
+<div class="grid insights">
+<div class="insight"><h4>Global Arbitration Trends</h4><p>Analysis of 2026 disputes landscape.</p></div>
+<div class="insight"><h4>Corporate Risk</h4><p>Strategic mitigation frameworks.</p></div>
+<div class="insight"><h4>Regulation</h4><p>Emerging compliance challenges.</p></div>
+</div>
+</section>
+
+<section class="section">
+<h3 class="section-title">Global Presence</h3>
+<div class="map">London • Paris • Dubai • New York</div>
+</section>
+
+<section class="section">
+<h3 class="section-title">Contact</h3>
+<form>
+<input placeholder="Full Name">
+<input placeholder="Email">
+<textarea rows="5" placeholder="Confidential Inquiry"></textarea>
+<button class="btn">Submit</button>
+</form>
+</section>
+
+<footer>
+<p>© 2026 International Chambers — Elite Legal Authority</p>
+</footer>
+
+<script>
+// NAVBAR SCROLL
+window.addEventListener('scroll',()=>{
+const nav=document.getElementById('navbar');
+nav.classList.toggle('scrolled',window.scrollY>50);
+});
+
+// CURSOR
+const cursor=document.getElementById('cursor');
+document.addEventListener('mousemove',e=>{
+cursor.style.top=e.clientY+'px';
+cursor.style.left=e.clientX+'px';
+});
+
+// TEXT REVEAL
+const text="Strategic Legal Power. Global Authority.";
+const title=document.getElementById('title');
+text.split('').forEach((char,i)=>{
+const span=document.createElement('span');
+span.textContent=char;
+span.style.animationDelay=i*0.05+'s';
+title.appendChild(span);
+});
+</script>
+
+</body>
+</html>
